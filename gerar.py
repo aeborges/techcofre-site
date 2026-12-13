@@ -41,10 +41,13 @@ for md_nome, saida, titulo in (("EULA.md", "eula.html", "TechCofre — Licença 
 
 
 # ------------------------------------------------------------------ landing page
-import shutil
+import shutil, json
 PRINTS = AQUI.parent / "TechCofre" / "demo" / "prints" / "pt"
 (AQUI / "img").mkdir(exist_ok=True)
 shutil.copyfile(AQUI.parent / "TechCofre" / "assets" / "icone_techcofre.png", AQUI / "img" / "icone.png")
+(AQUI / "video").mkdir(exist_ok=True)
+shutil.copyfile(AQUI.parent / "TechCofre" / "demo" / "video" / "techcofre-vertical.mp4", AQUI / "video" / "techcofre-vertical.mp4")
+shutil.copyfile(AQUI.parent / "TechCofre" / "demo" / "video" / "cena-monitor_entrada.png", AQUI / "video" / "capa.png")
 for n in ("1_entrada", "2_senhas", "3_textos", "4_ajuda", "6_licenca_insercao", "7_edicao_senha"):
     shutil.copyfile(PRINTS / f"{n}.png", AQUI / "img" / f"{n}.png")
 
@@ -52,6 +55,7 @@ LINK_DOWNLOAD = "https://github.com/aeborges/Downloads/releases/download/techcof
 LINK_MERCADOLIVRE = ""   # anúncio da licença perpétua no Mercado Livre (vazio: o botão some)
 LINKS = {"anual": "https://mpago.la/1LfPua2", "perpetua": "https://mpago.la/1okFbkQ", "renovacao": "https://mpago.la/2PreGDE"}
 EMAIL = "techterra@hotmail.com"
+SUPORTE_PARTES = ["5545", "9911", "6115", "9"]   # mesmo número do suporte do LotoCaos; em pedaços para não aparecer na página
 baixar = LINK_DOWNLOAD or f"mailto:{EMAIL}?subject=TechCofre%20-%20quero%20o%20instalador%20de%20teste"
 CSS_LP = """
 :root{--bg:#06141f;--pn:#0d2535;--bd:#1d4561;--tx:#e8f1f8;--mu:#9db6c9;--ac:#ffd666;--ac2:#4fd1c5}
@@ -81,6 +85,11 @@ details{background:var(--pn);border:1px solid var(--bd);border-radius:12px;paddi
 summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:10px 0 0}
 .aviso{background:#2a2410;border:1px solid #6b5a1a;border-radius:14px;padding:16px 20px;color:#f1e3b0;font-size:15.5px}
 footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mu);font-size:14.5px}footer a{margin-right:16px}
+.vid{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}.vid video{width:300px;max-width:100%;border-radius:18px;border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
+.sup{display:grid;gap:12px;max-width:760px}.sup .l{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sup label{display:block;margin-bottom:5px;font-weight:600;font-size:15px}
+.sup input,.sup select,.sup textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--pn);color:var(--tx)}
+.sup button.bt{border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start}.nota{color:var(--mu);font-size:14px;margin:0}
+@media(max-width:860px){.vid,.sup .l{grid-template-columns:1fr}}
 @media(max-width:860px){.hero,.shots,.grid,.planos{grid-template-columns:1fr}.shot.ult{width:100%}h1{font-size:36px}header nav{display:none}}
 """
 ml = f'<a class="bt s" href="{LINK_MERCADOLIVRE}">Comprar no Mercado Livre</a>' if LINK_MERCADOLIVRE else ""
@@ -88,7 +97,7 @@ LP = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta nam
 <title>TechCofre — cofre de senhas e textos sigilosos para Windows</title>
 <meta name="description" content="Guarde senhas e textos sigilosos em um cofre cifrado que fica só no seu computador. Sem conta, sem nuvem, sem anúncios. Teste grátis por 15 dias.">
 <link rel="icon" type="image/png" href="img/icone.png"><style>{CSS_LP}</style></head><body>
-<header><div class="w"><b class="logo">Tech<span>Cofre</span></b><nav><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a class="bt" style="color:#241a00;padding:8px 16px" href="{baixar}">Testar grátis</a></nav></div></header>
+<header><div class="w"><b class="logo">Tech<span>Cofre</span></b><nav><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#suporte">Suporte</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a class="bt" style="color:#241a00;padding:8px 16px" href="{baixar}">Testar grátis</a></nav></div></header>
 <main>
 <div class="w hero"><div>
 <h1>Suas senhas e textos sigilosos, <em>só no seu computador</em>.</h1>
@@ -118,6 +127,9 @@ LP = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta nam
 <figure class="shot ult"><img src="img/4_ajuda.png" alt="Ajuda" loading="lazy"><figcaption>Ajuda embutida no programa.</figcaption></figure>
 </div></div></section>
 
+<section id="video"><div class="w"><div class="vid"><video controls preload="metadata" playsinline poster="video/capa.png" src="video/techcofre-vertical.mp4"></video>
+<div><h2>Veja em menos de 30 segundos</h2><p class="sub">O TechCofre na prática: abrir o cofre com uma só senha, consultar, copiar e guardar textos sigilosos.</p><p><a class="bt" href="{baixar}">Testar 15 dias grátis</a></p></div></div></div></section>
+
 <section id="planos"><div class="w"><h2>Planos</h2><p class="sub">Teste grátis por 15 dias com tudo liberado. Pagamento pelo Mercado Pago.</p>
 <div class="planos">
 <div class="plano"><h3>Anual</h3><div class="p">R$ 172,50</div><div class="mes">equivale a R$ 14,38 por mês</div><ul><li>Uso completo por 366 dias</li><li>Todas as versões do período</li><li>Renovação anual</li></ul><a class="bt s" href="{LINKS['anual']}">Assinar</a></div>
@@ -127,6 +139,14 @@ LP = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta nam
 <p class="sub" style="margin-top:18px">Depois do pagamento você recebe a série de ativação. Uma licença por computador.</p></div></section>
 
 <section><div class="w"><div class="aviso"><b>Transparência.</b> O TechCofre roda só em Windows 10/11 (não há versão para celular, Mac ou Linux, nem extensão de navegador por enquanto) e não preenche senhas em sites: você copia e cola. Passou por revisão interna de segurança, mas ainda <b>não por auditoria externa independente</b>. Não existe recuperação da senha mestra: guarde-a em local seguro.</div></div></section>
+
+<section id="suporte"><div class="w"><h2>Fale com o suporte</h2><p class="sub">Dúvida, problema com a licença ou sugestão? Escreva aqui e a mensagem segue pelo WhatsApp.</p>
+<form class="sup" id="fs" autocomplete="off"><div class="l"><div><label for="sn">Seu nome</label><input id="sn" maxlength="80" placeholder="Como devemos chamar você"></div>
+<div><label for="sa">Assunto</label><select id="sa"><option>Dúvida sobre o uso</option><option>Licença ou pagamento</option><option>Problema no programa</option><option>Sugestão</option></select></div></div>
+<div><label for="sm">Mensagem</label><textarea id="sm" rows="5" maxlength="700" placeholder="Conte o que aconteceu. Se for sobre licença, informe o e-mail da compra."></textarea></div>
+<div><button class="bt" type="submit">Enviar pelo WhatsApp</button></div>
+<p class="nota">Ao enviar, o WhatsApp abre com a mensagem pronta; é só confirmar. Não escreva senhas nem dados de cartão.</p></form>
+<p class="sub" style="margin-top:18px">Ou escreva para <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>
 
 <section id="duvidas"><div class="w"><h2>Dúvidas</h2><p class="sub"></p>
 <details><summary>Preciso de internet?</summary><p>Só para ativar a licença (ou use um código, sem internet) e, na assinatura anual, para renovar. O cofre funciona offline.</p></details>
@@ -139,5 +159,16 @@ LP = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta nam
 </div></section>
 </main>
 <footer><div class="w"><a href="eula.html">Licença de uso</a><a href="privacidade.html">Privacidade</a><a href="mailto:{EMAIL}">{EMAIL}</a><br>© André Eduardo Borges — Foz do Iguaçu/PR</div></footer>
+<script>
+const SP={json.dumps(SUPORTE_PARTES)};
+document.getElementById("fs").addEventListener("submit",e=>{{e.preventDefault();
+const n=document.getElementById("sn").value.trim(),a=document.getElementById("sa").value,m=document.getElementById("sm").value.trim();
+if(!m){{document.getElementById("sm").focus();return}}
+const t="TechCofre — "+a+(n?"
+Nome: "+n:"")+"
+
+"+m;
+window.open("https://wa.me/"+SP.join("")+"?text="+encodeURIComponent(t),"_blank","noopener")}});
+</script>
 </body></html>"""
 (AQUI / "index.html").write_text(LP, encoding="utf-8")
