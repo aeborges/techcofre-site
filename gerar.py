@@ -132,8 +132,8 @@ LP = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta nam
 
 <section id="planos"><div class="w"><h2>Planos</h2><p class="sub">Teste grátis por 15 dias com tudo liberado. Pagamento pelo Mercado Pago.</p>
 <div class="planos">
-<div class="plano"><h3>Anual</h3><div class="p">R$ 172,50</div><div class="mes">equivale a R$ 14,38 por mês</div><ul><li>Uso completo por 366 dias</li><li>Todas as versões do período</li><li>Renovação anual</li></ul><a class="bt s" href="{LINKS['anual']}">Assinar</a></div>
-<div class="plano dest"><h3>Perpétua</h3><div class="p">R$ 431,25</div><ul><li>Não vence, pague uma vez</li><li>Versões lançadas em até 1 ano da compra</li><li>As versões cobertas funcionam para sempre</li></ul><a class="bt" href="{LINKS['perpetua']}">Comprar</a>{ml}</div>
+<div class="plano"><h3>Anual</h3><div class="p">R$ 172,50</div><div class="mes">equivale a R$ 14,38 por mês</div><ul><li>Uso completo por 366 dias</li><li>Todas as atualizações do período</li><li>Renovação anual</li></ul><a class="bt s" href="{LINKS['anual']}">Assinar</a></div>
+<div class="plano dest"><h3>Perpétua</h3><div class="p">R$ 431,25</div><ul><li>Pague uma vez, use a vida toda</li><li>Todas as atualizações durante 1 ano</li><li>As atualizações realizadas no período funcionam para sempre</li></ul><a class="bt" href="{LINKS['perpetua']}">Comprar</a>{ml}</div>
 <div class="plano"><h3>Renovar licença</h3><div class="p">R$ 287,50</div><ul><li>Para quem tem a licença perpétua</li><li>Última versão</li><li>Mais 1 ano de atualizações</li></ul><a class="bt s" href="{LINKS['renovacao']}">Renovar</a></div>
 </div>
 <p class="sub" style="margin-top:18px">Depois do pagamento você recebe a série de ativação. Uma licença por computador.</p></div></section>
